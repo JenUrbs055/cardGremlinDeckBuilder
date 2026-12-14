@@ -1,4 +1,4 @@
-export type CardAtomic = {
+export interface CardAtomic {
   asciiName?: string;
   colorIdentity: string[];
   colorIndicator?: string[];
