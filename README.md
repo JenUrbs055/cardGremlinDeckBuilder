@@ -1,16 +1,7 @@
-# Ideas of the time
+# Card Gremlin Deck Builder
 
-Offer the search function without an account
-then allow for the user to make a collection within the user firestores that are just their decks (commander only)
+My project was all about trying my hand at making something like a Magic: The Gathering Deck builder and car search application. THe last year and a half have been way more fun with this game in my life and this seemed like a fun way to bring what I enjoy into this class
 
-The window with all the cards in it only shows 10 by default but there is an option to view 20 cards or 50 with the others being on numbered pages at the end of the window.
-Each card listing has the name, cost, color identity, ability on the card (minus flavor text), set of origin, and if creature, power and toughness.
-There will also be an add to deck 
+The page features a search bar for finding cards based on part of their name or one of they keywods features in their descriptions. After starting an initial search, you can narrow down what you were actually looking for using the using the various filters that include color Identity, tyoe of card, type of creature, and total mana cost. If you choose to sign in with the google provider, then you can make a deck in after clicking the 'My Decks' button. There you can give your new deck a name and a color identity, creating it adds to a decks collection in firebase that is tied to your user Id. 
 
-If the user isn't logged in, create a pop up window that says sign in with a create account that will make another pop up with the sign up stuff in it
-
-If the user is logged in, they can choose to create a new deck or the one they want to put it in, and then quantity. (i am not doing specific art because i would rather die)
-
-The decks can have custom names, will have a field for color identity, and then a specific spots for commander so that the count of the cards doesn't count the commander.
-
-then ill make it look pretty after functionality
+After creating the bones of a deck object, you can make your way back to the search function through the text in the top left. That icon servers as the reset for the UI in case elements get needlessly jumbled up. While searching and signed in, you can use the select input on the card item to select what deck you the card to go in and then click add card. To go back and view the decks you have with the new cards added, click the 'My Decks' button again and a in-real-time updated list of your decks and their cards will appear.
