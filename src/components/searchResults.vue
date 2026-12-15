@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref} from "vue";
+import { computed} from "vue";
 import data from "../data/output.json";
 import type {CardAtomic} from "../types/AllMTGJSONTypes.ts"
 const cards: CardAtomic[] = data as CardAtomic[];
