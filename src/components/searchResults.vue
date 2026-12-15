@@ -6,7 +6,7 @@ import {QuerySnapshot, QueryDocumentSnapshot, getDocs, doc, updateDoc, arrayUnio
 import curUser from "../App.vue";
 import db from "../firebase.ts";
 const cards: CardAtomic[] = data as CardAtomic[];
-const deckPick = ref<Deck>;
+const deckPick = ref<Deck>();
 
 const props = defineProps({
     txtInput: {
@@ -80,8 +80,8 @@ watchEffect(async () => {
     }
 });
 
-async function addtoDeck(newCard: CardAtomic, deck: Deck){
-    console.log(deck.id)
+async function addtoDeck(newCard: CardAtomic, deck?: Deck){
+    if (!deck) return;
     const docRef = doc(db, "users", props.uid, "decks", deck.id);
     await updateDoc(docRef, {
         cards: arrayUnion(newCard)
@@ -102,7 +102,7 @@ async function addtoDeck(newCard: CardAtomic, deck: Deck){
         <p>{{ i.text }}</p>
         <button @click="addtoDeck(i, deckPick)">Add to Deck</button>
         <select v-if="curUser !== null" id="deckSelect" name="deckCheck" v-model="deckPick" placeholder="">
-              <option value="">Choose a Deck</option>
+              <option value="undefined">Choose a Deck</option>
               <template v-for="i in userDecks" :key="i.name">
                 <option :value="i">{{i.name}}</option>
               </template>
