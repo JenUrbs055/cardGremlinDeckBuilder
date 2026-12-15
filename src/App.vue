@@ -2,7 +2,7 @@
   <header>
     <button class="header-btn" @click="reset()"><h3 id="corner-title">CardGremlin</h3></button>
     <p class="message" v-if="curUser===null"> Sign in to create decks</p>
-    <span class="message" v-if="curUser !== null"> Happy Building {{ curUser.displayName }}</span>
+    <span class="message" v-if="curUser != null"> Happy Building {{ curUser.displayName }}</span>
     <button id="deckShortcut" v-if="curUser !== null" @click="deckBuilding()">Decks</button>
     <button id="signIn" @click="userSign = true">Sign In</button>
   </header>
@@ -98,7 +98,7 @@ const manaFilter = ref(0);
 const newName = ref('');
 
 const userSign = ref(false);
-let curUser = ref<User | null>(null);
+let curUser = ref<User | null>();
 const deckBrowse = ref(false);
 
 function search(){
