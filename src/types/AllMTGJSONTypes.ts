@@ -57,10 +57,10 @@ export interface CardTypes {
   vanguard: CardType;
 };
 export type Deck = {
-  code: string;
+  id:string;
   commander?: CardAtomic;
   name: string;
-  type: string;
+  colorIdentity: string[];
   cards: CardAtomic[];
 };
 

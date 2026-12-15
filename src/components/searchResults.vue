@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { computed} from "vue";
+import { ref, computed, watchEffect} from "vue";
 import data from "../data/output.json";
-import type {CardAtomic} from "../types/AllMTGJSONTypes.ts"
+import type {CardAtomic, Deck} from "../types/AllMTGJSONTypes.ts";
+import {QuerySnapshot, QueryDocumentSnapshot, getDocs, doc, updateDoc, arrayUnion, collection} from "firebase/firestore";
+import curUser from "../App.vue";
+import db from "../firebase.ts";
 const cards: CardAtomic[] = data as CardAtomic[];
+const deckPick = ref<Deck>;
 
 const props = defineProps({
     txtInput: {
@@ -24,6 +28,10 @@ const props = defineProps({
     manaIn: {
         type: Number,
         default: 0
+    },
+    uid: {
+        type: String,
+        default: ''
     }
 })
 
@@ -55,6 +63,31 @@ const searchedCards = computed(() => {
     return baseResults;
 });
 
+const userDecks = ref<Deck[]>([]);
+
+watchEffect(async () => {
+    if (!props.uid) return;
+
+    try{
+        const deckList = collection(db, "users", props.uid, "decks");
+        const qs: QuerySnapshot = await getDocs(deckList);
+        userDecks.value = qs.docs.map((qd: QueryDocumentSnapshot) => ({
+            id: qd.id,
+            ...qd.data()
+        } as Deck));
+    } catch (err) {
+        console.error('firestore fetch error:', err)
+    }
+});
+
+async function addtoDeck(newCard: CardAtomic, deck: Deck){
+    console.log(deck.id)
+    const docRef = doc(db, "users", props.uid, "decks", deck.id);
+    await updateDoc(docRef, {
+        cards: arrayUnion(newCard)
+    })
+}
+
 
 </script>
 
@@ -67,6 +100,12 @@ const searchedCards = computed(() => {
         <span> {{ i.supertypes[0] }} {{ i.subtypes }}</span>
         </template>
         <p>{{ i.text }}</p>
-        <button>Add to Deck</button>
+        <button @click="addtoDeck(i, deckPick)">Add to Deck</button>
+        <select v-if="curUser !== null" id="deckSelect" name="deckCheck" v-model="deckPick" placeholder="">
+              <option value="">Choose a Deck</option>
+              <template v-for="i in userDecks" :key="i.name">
+                <option :value="i">{{i.name}}</option>
+              </template>
+        </select>
     </ul>
 </template>

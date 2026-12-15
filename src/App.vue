@@ -23,7 +23,21 @@
 
     </div>
   </div>
-  <div id="results" v-if="searching.valueOf()">
+  <div class="userHome" v-if="deckBrowse === true">
+    <h1>Your Decks</h1>
+    <input type="text" v-model='newName' placeholder="Deck Name"/>
+    <button @click="createDeck(newName.valueOf())">Create New Deck</button>
+    <ul>
+    <template v-for="i in colors" :key="i.id">
+      <label>
+        <input type="checkbox" :id="i.id" name="i.full" :value="i.id" v-model="tempCFilter"/>
+        {{ i.full }}
+        </label>
+      </template>
+    </ul>
+    <deckLists v-if="curUser" :uid="curUser.uid"/>
+  </div>
+  <div class="results" v-if="searching.valueOf()">
     <input type="text" placeholder="start your card search here by name or keyword" id="searchInput" v-model="tempLookin"/>
     <button id="searchSubmit" @click="search()">Search</button>
     <button id="filters" @click="filter()">Apply Filter</button>
@@ -56,18 +70,14 @@
           </label>
       </ul>
     </div>
-    <searchResults :txtInput='lookinForDis' :colorIn='colorFilter' :supIn="SuptypeFilter" :subIn="SubtypeFilter" :manaIn="manaFilter"/>
-  </div>
-  <div class="userHome" v-if="deckBrowse == true">
-    <h1>Your Decks</h1>
-    <input type="text" placeholder="Deck Name"/>
-    <button>Create New Deck</button>
+    <searchResults :txtInput='lookinForDis' :uid="curUser?.uid" :colorIn='colorFilter' :supIn="SuptypeFilter" :subIn="SubtypeFilter" :manaIn="manaFilter"/>
   </div>
 </template>
 
 <script setup lang="ts">
 import {ref} from "vue"
 import searchResults from "./components/searchResults.vue";
+import deckLists from "./components/deckLists.vue";
 import data from "./data/outputTypes.json";
 import subst from "./data/misc.json";
 
@@ -85,6 +95,7 @@ const SuptypeFilter = ref('');
 const SubtypeFilter = ref('');
 const tempMana = ref(0);
 const manaFilter = ref(0);
+const newName = ref('');
 
 const userSign = ref(false);
 let curUser = ref<User | null>(null);
@@ -123,11 +134,22 @@ import {
   GoogleAuthProvider,
   onAuthStateChanged
 } from "firebase/auth";
-import {CollectionReference, addDoc, getDoc, setDoc, doc, collection} from "firebase/firestore";
+import {addDoc, getDoc, setDoc, doc, collection} from "firebase/firestore";
 import db from "./firebase.ts";
 
 const auth = getAuth()
 const provider = new GoogleAuthProvider()
+
+async function createDeck(newName: string) {
+  const uid = curUser.value?.uid;
+  if(!uid || newName == '' || tempCFilter.value.length == 0) return;
+
+  await addDoc(collection(db, "users",uid, "decks"), {
+    name: newName,
+    colorIdentity: tempCFilter.value,
+    cards: []
+  })
+}
 
 function withGoogle() {
   signInWithPopup(auth, provider).then(async (result) => {
@@ -147,5 +169,6 @@ function withGoogle() {
 onAuthStateChanged(auth, (user) => {
   curUser.value = user
 })
+
 
 </script>
