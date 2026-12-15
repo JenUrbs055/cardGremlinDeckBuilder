@@ -35,12 +35,12 @@ export type Meta = {
   version: string;
 };
 
-export type CardType = {
+export interface CardType {
   subTypes: string[];
   superTypes: string[];
 };
 
-export type CardTypes = {
+export interface CardTypes {
   artifact: CardType;
   battle: CardType;
   conspiracy: CardType;
@@ -61,13 +61,7 @@ export type Deck = {
   commander?: CardAtomic;
   name: string;
   type: string;
-};
-export type DeckList = {
-  code: string;
-  fileName: string;
-  name: string;
-  releaseDate: string;
-  type: string;
+  cards: CardAtomic[];
 };
 
 export type Identifiers = {

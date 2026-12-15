@@ -90,7 +90,7 @@ header {
 
 
 #signIn {
-  margin-right: 10px;
+  margin-right: 15px;
 }
 
 #curUsername {
@@ -104,11 +104,11 @@ header {
 
 #searchSubmitInitial {
   margin-top:5px;
-  font-size:16px;
+  font-size:20px;
 }
 
 #searchInput {
-  justify-content: left;
+  justify-content: center;
   margin-left: 20px;
   font-size:20px;
   margin-top: 10px;
@@ -116,17 +116,18 @@ header {
   padding: 5px;
 }
 
+
 #result {
   display:flex;
   flex-direction:row;
-  justify-content: space-between;
+  justify-content: space-around;
   padding: 5px;
 }
 
 .card-item {
   color:black;
   background-color:rgb(255,255,255, 70%);
-  padding: 5px;
+  padding: 10px;
   margin: 5px;
 }
 
@@ -148,6 +149,11 @@ h2 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
+}
+
+.filterOptions span, label{
+  padding: 5px;
+
 }
 
 h1 {
